@@ -7,6 +7,7 @@ from typing import Literal, Optional
 
 import httpx
 import numpy as np
+from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from fastapi import FastAPI, Header, HTTPException, Response
 from pydantic import BaseModel, Field
@@ -24,7 +25,12 @@ DEV_BYPASS = os.getenv("X402_DEV_BYPASS", "false").lower() == "true"
 
 # Ephemeral attestation key (replace with Secret Manager key in production)
 ATTEST_KEY = Ed25519PrivateKey.generate()
-ATTEST_PUB_B64 = base64.b64encode(ATTEST_KEY.public_key().public_bytes_raw()).decode()
+ATTEST_PUB_B64 = base64.b64encode(
+    ATTEST_KEY.public_key().public_bytes(
+        encoding=serialization.Encoding.Raw,
+        format=serialization.PublicFormat.Raw,
+    )
+).decode()
 
 MeanType = Literal["arithmetic", "geometric", "harmonic", "rms", "trimmed", "weighted", "auto"]
 
