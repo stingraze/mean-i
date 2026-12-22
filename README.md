@@ -1,5 +1,7 @@
 # mean-i: x402-Enabled Statistical Averaging API
 
+Tested to work on Ubuntu 22.04 + NVIDIA RTX 2060 6GB. Needs additional testing for production use. 
+
 `mean-i` is a two-service FastAPI application implementing the x402 v2 HTTP payment protocol (`PAYMENT-REQUIRED`, `PAYMENT-SIGNATURE`, `PAYMENT-RESPONSE`).
 
 - **`gateway/`**: Public HTTP service handling x402 verification/settlement, free-tier CPU calculations, Ed25519 cryptographic attestations, and internal routing to the GPU worker.
